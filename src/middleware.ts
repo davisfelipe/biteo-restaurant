@@ -5,14 +5,14 @@ export function middleware(request: NextRequest) {
   const session = request.cookies.get('session')?.value
   const { pathname } = request.nextUrl
 
-  const isLoginRoute = pathname === '/login'
+  const isAuthRoute = ['/login', '/register'].includes(pathname)
   const isProtectedRoute = pathname.startsWith('/dashboard')
 
   if (isProtectedRoute && !session) {
     return NextResponse.redirect(new URL('/login', request.url))
   }
 
-  if (isLoginRoute && session) {
+  if (isAuthRoute && session) {
     return NextResponse.redirect(new URL('/dashboard', request.url))
   }
 
@@ -20,5 +20,12 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/dashboard/:path*', '/login'],
+  matcher: [
+    '/dashboard/:path*',
+    '/login',
+    '/register',
+    '/verificar-email',
+    '/recuperar-contrasena',
+    '/action',
+  ],
 }

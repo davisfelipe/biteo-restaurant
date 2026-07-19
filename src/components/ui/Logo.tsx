@@ -2,6 +2,7 @@ interface LogoProps {
   size?: 'sm' | 'md' | 'lg'
   showWaves?: boolean
   variant?: 'dark' | 'light'
+  mark?: boolean
 }
 
 const sizeMap = {
@@ -12,7 +13,7 @@ const sizeMap = {
 
 const waveDelays = [0, 0.8, 1.6]
 
-export function Logo({ size = 'lg', showWaves = true, variant = 'dark' }: LogoProps) {
+export function Logo({ size = 'lg', showWaves = true, variant = 'dark', mark = false }: LogoProps) {
   const { fontSize, nucleus } = sizeMap[size]
   const textColor = variant === 'dark' ? '#111827' : '#FFFFFF'
 
@@ -26,7 +27,7 @@ export function Logo({ size = 'lg', showWaves = true, variant = 'dark' }: LogoPr
         className="font-outfit font-black"
         style={{ color: textColor, position: 'relative', zIndex: 10 }}
       >
-        Bite
+        {mark ? 'B' : 'Bite'}
       </span>
 
       {/* Nucleus container — zero-size so waves expand without pushing layout */}

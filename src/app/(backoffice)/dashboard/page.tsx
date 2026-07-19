@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import { UserBadge } from '@/features/dashboard/components/UserBadge'
 import { NavGrid } from '@/features/dashboard/components/NavGrid'
 
 export const metadata: Metadata = {
@@ -9,12 +8,11 @@ export const metadata: Metadata = {
 
 export default function DashboardPage() {
   return (
-    <main className="max-w-4xl mx-auto px-4 py-10">
-      <UserBadge />
-      <h1 className="text-text-on-dark text-2xl font-bold mb-2">
+    <main className="p-6 lg:p-10">
+      <h1 className="text-text-primary text-2xl font-bold mb-2">
         Bienvenido a tu panel
       </h1>
-      <p className="text-muted-on-dark text-sm mb-8">
+      <p className="text-muted text-sm mb-8">
         Estas secciones estarán disponibles pronto.
       </p>
       <NavGrid />

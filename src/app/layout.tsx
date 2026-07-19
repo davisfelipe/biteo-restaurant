@@ -24,7 +24,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="es" className={outfit.variable}>
-      <body className="font-outfit antialiased min-h-screen bg-bg-dark">
+      <body className="font-outfit antialiased min-h-screen">
         {children}
       </body>
     </html>

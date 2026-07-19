@@ -1,7 +1,6 @@
 import { redirect } from 'next/navigation'
 import { getSession } from '@/lib/session'
-import { Logo } from '@/components/ui/Logo'
-import { logoutAction } from '@/features/auth/actions'
+import { Sidebar } from '@/features/navigation/components/Sidebar'
 
 export default async function BackofficeLayout({
   children,
@@ -12,22 +11,13 @@ export default async function BackofficeLayout({
   if (!session) redirect('/login')
 
   return (
-    <div className="min-h-screen bg-bg-dark">
-      <header className="border-b border-border-dark bg-surface-dark sticky top-0 z-40">
-        <div className="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
-          <Logo size="sm" showWaves={false} variant="light" />
-          <form action={logoutAction}>
-            <button
-              type="submit"
-              className="text-muted-on-dark text-sm font-medium hover:text-text-on-dark transition-colors cursor-pointer"
-              aria-label="Cerrar sesión"
-            >
-              Cerrar sesión
-            </button>
-          </form>
-        </div>
-      </header>
-      {children}
+    <div className="flex min-h-screen bg-bg-secondary">
+      <Sidebar />
+      <div className="flex-1 min-w-0 overflow-auto">
+        {/* Spacer for mobile top bar */}
+        <div className="lg:hidden h-14" />
+        {children}
+      </div>
     </div>
   )
 }

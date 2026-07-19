@@ -1,5 +1,3 @@
-'use client'
-
 const NAV_CARDS = [
   {
     id: 'pedidos',
@@ -27,13 +25,13 @@ export function NavGrid() {
       {NAV_CARDS.map((card) => (
         <div
           key={card.id}
-          className="relative bg-surface-dark border border-border-dark rounded-2xl p-6 opacity-70 cursor-not-allowed select-none"
+          className="bg-white border border-border rounded-2xl p-6 opacity-70 cursor-not-allowed select-none"
           aria-label={`${card.title} — próximamente`}
         >
           <span className="text-2xl mb-3 block" aria-hidden>{card.icon}</span>
-          <h2 className="text-text-on-dark font-semibold text-base mb-1">{card.title}</h2>
-          <p className="text-muted-on-dark text-sm leading-snug mb-4">{card.description}</p>
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-accent-dim border border-accent-border text-accent text-xs font-semibold">
+          <h2 className="text-text-primary font-semibold text-base mb-1">{card.title}</h2>
+          <p className="text-muted text-sm leading-snug mb-4">{card.description}</p>
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-accent-dim border border-accent-border text-accent-text text-xs font-semibold">
             Próximamente
           </span>
         </div>

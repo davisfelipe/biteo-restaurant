@@ -2,6 +2,7 @@
 
 import { useId, useState } from 'react'
 import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 import { signInWithEmailAndPassword } from 'firebase/auth'
 import { getFirebaseAuth } from '@/lib/firebase-client'
 import { loginAction } from '../actions'
@@ -24,9 +25,9 @@ function getErrorMessage(code: string): string {
 }
 
 export function LoginForm() {
-  const router = useRouter()
-  const emailId = useId()
-  const passwordId = useId()
+  const router      = useRouter()
+  const emailId     = useId()
+  const passwordId  = useId()
 
   const [email, setEmail]       = useState('')
   const [password, setPassword] = useState('')
@@ -54,6 +55,10 @@ export function LoginForm() {
       const result = await loginAction(idToken)
 
       if (!result.ok) {
+        if (result.reason === 'email_not_verified') {
+          router.push('/verificar-email')
+          return
+        }
         setState('error')
         setErrorMsg(result.message)
         return
@@ -69,32 +74,32 @@ export function LoginForm() {
 
   const inputClass = (error: boolean) =>
     [
-      'w-full rounded-xl px-4 py-3 bg-bg-dark text-text-on-dark text-sm',
-      'border placeholder:text-muted-on-dark/40',
+      'w-full rounded-xl px-4 py-3 bg-white text-text-primary text-sm',
+      'border placeholder:text-muted/40',
       'focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent',
       'transition-colors duration-150',
-      error ? 'border-red-500/60' : 'border-border-dark hover:border-white/20',
+      error ? 'border-red-400' : 'border-border hover:border-accent-border',
       isLoading ? 'opacity-60 cursor-not-allowed' : '',
     ].join(' ')
 
   return (
-    <main className="min-h-screen bg-bg-dark flex flex-col items-center justify-center px-4 py-16">
+    <main className="min-h-screen bg-bg-secondary flex flex-col items-center justify-center px-4 py-16">
       <div className="w-full max-w-sm">
         <div className="flex justify-center mb-8">
-          <Logo size="md" showWaves variant="light" />
+          <Logo size="md" showWaves variant="dark" />
         </div>
 
-        <div className="bg-surface-dark border border-border-dark rounded-2xl p-8 shadow-2xl">
-          <h1 className="text-text-on-dark text-xl font-bold mb-1">
+        <div className="bg-white border border-border rounded-2xl p-8 shadow-sm">
+          <h1 className="text-text-primary text-xl font-bold mb-1">
             Accede a tu panel
           </h1>
-          <p className="text-muted-on-dark text-sm mb-6">
+          <p className="text-muted text-sm mb-6">
             Ingresa con el correo y contraseña de tu cuenta Biteo.
           </p>
 
           <div className="space-y-4">
             <div className="space-y-1.5">
-              <label htmlFor={emailId} className="block text-sm font-medium text-text-on-dark">
+              <label htmlFor={emailId} className="block text-sm font-medium text-text-primary">
                 Correo electrónico
               </label>
               <input
@@ -110,7 +115,7 @@ export function LoginForm() {
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor={passwordId} className="block text-sm font-medium text-text-on-dark">
+              <label htmlFor={passwordId} className="block text-sm font-medium text-text-primary">
                 Contraseña
               </label>
               <input
@@ -128,10 +133,10 @@ export function LoginForm() {
             {hasError && errorMsg && (
               <div
                 role="alert"
-                className="flex items-start gap-2 rounded-xl bg-red-500/10 border border-red-500/25 px-4 py-3"
+                className="flex items-start gap-2 rounded-xl bg-red-50 border border-red-200 px-4 py-3"
               >
-                <span className="text-red-400 shrink-0 mt-0.5" aria-hidden>⚠</span>
-                <p className="text-red-400 text-sm leading-snug">{errorMsg}</p>
+                <span className="text-red-500 shrink-0 mt-0.5" aria-hidden>⚠</span>
+                <p className="text-red-600 text-sm leading-snug">{errorMsg}</p>
               </div>
             )}
 
@@ -153,15 +158,34 @@ export function LoginForm() {
           </div>
         </div>
 
-        <p className="text-center text-muted-on-dark text-xs mt-6">
-          ¿Problemas para ingresar?{' '}
-          <a
-            href="mailto:soporte@biteo.com.co"
-            className="text-accent hover:text-accent-bright transition-colors underline-offset-4 hover:underline"
-          >
-            Escríbenos
-          </a>
-        </p>
+        <div className="flex flex-col items-center gap-2 mt-6">
+          <p className="text-center text-muted text-xs">
+            ¿No tienes cuenta?{' '}
+            <Link
+              href="/register"
+              className="text-accent-text hover:text-accent transition-colors underline-offset-4 hover:underline"
+            >
+              Regístrate
+            </Link>
+          </p>
+          <p className="text-center text-muted text-xs">
+            <Link
+              href="/recuperar-contrasena"
+              className="text-accent-text hover:text-accent transition-colors underline-offset-4 hover:underline"
+            >
+              ¿Olvidaste tu contraseña?
+            </Link>
+          </p>
+          <p className="text-center text-muted text-xs">
+            ¿Problemas para ingresar?{' '}
+            <a
+              href="mailto:soporte@biteo.com.co"
+              className="text-accent-text hover:text-accent transition-colors underline-offset-4 hover:underline"
+            >
+              Escríbenos
+            </a>
+          </p>
+        </div>
       </div>
     </main>
   )

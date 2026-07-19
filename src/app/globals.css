@@ -4,6 +4,7 @@
 
 :root {
   --color-bg: #FFFFFF;
+  --color-bg-secondary: #F4F6F8;
   --color-bg-dark: #0D1117;
   --color-surface-dark: #161B22;
   --color-accent: #00DDBB;
@@ -27,8 +28,8 @@ html {
 }
 
 body {
-  background-color: var(--color-bg-dark);
-  color: var(--color-text-on-dark);
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -36,7 +37,7 @@ body {
 
 ::selection {
   background-color: rgba(0, 221, 187, 0.25);
-  color: #E6EDF3;
+  color: #111827;
 }
 
 :focus-visible {

@@ -1,0 +1,73 @@
+src/features/auth/components/PasswordResetForm.tsx
+  s_478a514e55e167::t_91ecdc32ed166d 1-5,7-91
+src/features/auth/components/LoginForm.tsx
+  s_478a514e55e167::t_9f9a08615a5f96 58-61
+  s_478a514e55e167::t_d218435a37fd7a 161-188
+  s_478a514e55e167::t_94a96a0e193a2f 28-30,77-78,81,86,89,92-93,96,102,118,136,138-139
+  s_478a514e55e167::t_e987f22eeafa2a 5
+src/app/(backoffice)/layout.tsx
+  s_478a514e55e167::t_bf4e7a82d06bd2 3,14-20
+src/features/auth/types.ts
+  s_478a514e55e167::t_d541ac14ee7e9a 3-5,10-18
+src/app/(auth)/verificar-email/page.tsx
+  s_478a514e55e167::t_b5908358ee589a 1-5
+src/features/navigation/components/Sidebar.tsx
+  s_478a514e55e167::t_0ca7fdf6065a2e 3,6-9,11-17,19-91,101-107,109-110,115-116,141-157,159-190
+  s_478a514e55e167::t_e954406079d3af 10
+  s_478a514e55e167::t_c552e5dbc58b6c 111-114,118-127
+  s_478a514e55e167::t_841a44b1a1e765 117,128-140
+src/features/auth/components/ActionHandler.tsx
+  s_478a514e55e167::t_fb5c4a158f59a0 1-5,7-204
+src/app/globals.css
+  s_478a514e55e167::t_35ff1db9f8611b 31-32
+  s_478a514e55e167::t_35229f14e469bc 40
+  s_478a514e55e167::t_1e4ecca9c06bf2 7
+src/components/ui/Logo.tsx
+  s_478a514e55e167::t_20d325b663323c 5,16,30
+src/app/(backoffice)/dashboard/page.tsx
+  s_478a514e55e167::t_9258421081502c 11-12,15
+src/app/(auth)/login/loading.tsx
+  s_478a514e55e167::t_3e63a8d748cc76 3
+src/lib/api.ts
+  s_478a514e55e167::t_ccbeed0c6908b8 1-66
+src/features/auth/components/VerifyEmailScreen.tsx
+  s_478a514e55e167::t_a5c14a91e89f00 1-5,7-112
+src/app/(auth)/register/loading.tsx
+  s_478a514e55e167::t_9fc863a2b3f542 1-15
+src/middleware.ts
+  s_478a514e55e167::t_3f9767465da79d 8,15,23-30
+src/app/(backoffice)/dashboard/loading.tsx
+  s_478a514e55e167::t_1cb559731505ef 3-5,8
+src/app/(auth)/action/page.tsx
+  s_478a514e55e167::t_7a349330564d41 1-18
+src/features/auth/actions.ts
+  s_478a514e55e167::t_aa4ffc6c9b525b 5-14,17,21-36,40-72
+src/app/(auth)/register/page.tsx
+  s_478a514e55e167::t_d1d2fff4fa5479 1-5
+src/app/layout.tsx
+  s_478a514e55e167::t_80e001ed51053b 27
+src/features/dashboard/components/NavGrid.tsx
+  s_478a514e55e167::t_ef3d0a6f047103 28,32-34
+package.json
+  s_478a514e55e167::t_8f8d8ba1a1aa9c 9-10
+src/features/auth/components/RegisterForm.tsx
+  s_478a514e55e167::t_afb5e1bfade885 1-9,11-160
+src/app/(auth)/recuperar-contrasena/page.tsx
+  s_478a514e55e167::t_c7c22150bd1cdf 1-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.6",
+  "base_commit_sha": "d5d073ce033b46e366cb80c50832130806ad36f3",
+  "prompts": {},
+  "sessions": {
+    "s_478a514e55e167": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "320c8b94-f3a7-491a-9656-fdb7f71d0364",
+        "model": "claude-sonnet-4-6"
+      },
+      "human_author": "David Felipe Pena Huertas <dfph1996@gmail.com>"
+    }
+  }
+}

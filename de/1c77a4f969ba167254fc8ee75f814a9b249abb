@@ -1,0 +1,25 @@
+.gitignore
+  h_2f7016600150cf 29-30
+  s_478a514e55e167::t_c152b84d671895 31-33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.6",
+  "base_commit_sha": "de1c77a4f969ba167254fc8ee75f814a9b249abb",
+  "prompts": {},
+  "humans": {
+    "h_2f7016600150cf": {
+      "author": "David Felipe Pena Huertas <dfph1996@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_478a514e55e167": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "320c8b94-f3a7-491a-9656-fdb7f71d0364",
+        "model": "claude-sonnet-4-6"
+      },
+      "human_author": "David Felipe Pena Huertas <dfph1996@gmail.com>"
+    }
+  }
+}
